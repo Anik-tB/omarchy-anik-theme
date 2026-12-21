@@ -1,5 +1,5 @@
--- Anik look and feel for Omarchy / Hyprland: thin violet gradient borders,
--- quick pop-in animations, and blur only behind the bar and notifications.
+-- Anik look and feel for Omarchy / Hyprland: Soft Amethyst gradient borders,
+-- quick pop-in animations, and Apple liquid-glass frosted blur on shell overlays.
 
 hl.config({
     general = {
@@ -7,10 +7,9 @@ hl.config({
         gaps_out = 4,
         border_size = 2,
         resize_on_border = true,
-        -- The theme's full-strength gradient: violet → butterfly blue → orchid,
-        -- matching the bar, popups and notification borders.
+        -- Soft Amethyst & Lavender active window border gradient.
         col = {
-            active_border = { colors = { "rgba(a08ae6ee)", "rgba(7d95f5ee)", "rgba(c29af0ee)" }, angle = 45 },
+            active_border = { colors = { "rgba(f5f0ffff)", "rgba(a78bfaee)", "rgba(8b5cf6ee)" }, angle = 45 },
         },
         -- layout = "scrolling",
     },
@@ -24,17 +23,20 @@ hl.config({
         inactive_opacity = 1.0,
 
         shadow = { enabled = false },
-        -- Blur is on only for the bar (see the layer rule at the end); every
-        -- window opts out below, so windows cost nothing extra. xray blurs just
-        -- the static wallpaper behind the bar, which is cached rather than
-        -- recomputed every frame.
+        -- Blur applies strictly to layer-shell overlays (bar, notifications,
+        -- Caelestia drawers, and Omarchy panels); windows opt out below.
         blur = {
             enabled = true,
-            size = 7,
-            passes = 2,
-            xray = true,
-            vibrancy = 0.25,
-            noise = 0.015,
+            size = 8,
+            passes = 3,
+            new_optimizations = true,
+            xray = false,
+            contrast = 1.04,
+            brightness = 0.85,
+            noise = 0.012,
+            vibrancy = 0.52,
+            vibrancy_darkness = 0.45,
+            popups = true,
         },
     },
 
@@ -178,8 +180,20 @@ hl.animation({
     style = "slidefadevert 12%",
 })
 
--- Frosted-glass bar islands: blur behind the Omarchy bar only, never behind
--- windows. ignore_alpha skips the bar's clear strip so only the islands blur.
+-- Frosted-glass overlays: blur only shell layers, never application windows.
 o.window(".*", { no_blur = true })
 hl.layer_rule({ match = { namespace = "omarchy-bar" }, blur = true, ignore_alpha = 0.3 })
-hl.layer_rule({ match = { namespace = "omarchy-notifications" }, blur = true, ignore_alpha = 0.3 })
+hl.layer_rule({ match = { namespace = "omarchy-notifications" }, blur = true, ignore_alpha = 0.2 })
+hl.layer_rule({ match = { namespace = "^anik-caelestia-shell$" }, blur = true, ignore_alpha = 0.12 })
+for _, ns in ipairs({
+    "omarchy-menu",
+    "omarchy-clipboard",
+    "omarchy-emojis",
+    "omarchy-osd",
+    "omarchy-polkit",
+    "omarchy-reminders",
+    "omarchy-keyboard-panel",
+    "omarchy-network-qr",
+}) do
+    hl.layer_rule({ match = { namespace = "^" .. ns .. "$" }, blur = true, ignore_alpha = 0.15 })
+end
