@@ -90,19 +90,17 @@ Item {
   // Full theme palette (colors.toml) shared with anik.workspaces/anik.resources
   AnikPalette { id: themePalette }
 
-  // Screen corner radius = window rounding + the outer gap on that side, so
-  // each corner curve is concentric with the window corners next to it and
-  // the gap between them stays even. Read from Hyprland at startup.
-  property int topCornerRadius: 14
-  property int bottomCornerRadius: 12
+  // Match the bar's screen cutouts directly to Hyprland's window rounding.
+  property int topCornerRadius: 10
+  property int bottomCornerRadius: 10
   Process {
     running: true
-    command: ["sh", "-c", "r=$(hyprctl getoption decoration:rounding -j | jq -r .int); set -- $(hyprctl getoption general:gaps_out -j | jq -r '.css // .int'); echo $((r + $1)) $((r + ${3:-$1}))"]
+    command: ["sh", "-c", "hyprctl getoption decoration:rounding -j | jq -r '\"\(.int) \(.int)\"'"]
     stdout: StdioCollector {
       onStreamFinished: {
         var n = String(text).trim().split(/\s+/).map(Number)
-        if (n[0] > 0) root.topCornerRadius = n[0]
-        if (n[1] > 0) root.bottomCornerRadius = n[1]
+        if (Number.isFinite(n[0]) && n[0] >= 0) root.topCornerRadius = n[0]
+        if (Number.isFinite(n[1]) && n[1] >= 0) root.bottomCornerRadius = n[1]
       }
     }
   }

@@ -143,9 +143,10 @@ BarWidget {
     id: button
     anchors.fill: parent
     bar: root.bar
-    // The clock is the bar's signature: Electroharmonix here only, the rest of
-    // the bar stays in the clean bar font.
-    fontFamily: "Electroharmonix"
+    // Keep the clock in the same clean, readable typeface as the rest of the
+    // bar. Decorative display fonts make compact time and date strings hard to
+    // scan at bar size.
+    fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
     text: root.vertical ? "" : root.displayText
     labelVisible: !root.vertical
     hasVisualContent: root.vertical ? root.verticalLines.length > 0 : text !== ""
