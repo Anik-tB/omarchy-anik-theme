@@ -62,14 +62,6 @@ fi
 echo "Installing GTK accent hook..."
 omarchy hook install theme-set "$EXTRAS/hooks/anik-gnome-accent.sh" >/dev/null
 
-if ! command -v cava >/dev/null; then
-  echo "Note: install cava for the bar's audio visualizer (omarchy pkg add cava)."
-fi
-if ! fc-list | grep -qi electroharmonix; then
-  echo "Note: the bar clock uses the Electroharmonix font (free from Typodermic/DaFont)."
-  echo "      Without it the clock falls back to the regular bar font."
-fi
-
 hyprctl reload >/dev/null 2>&1 || true
 omarchy restart shell
 

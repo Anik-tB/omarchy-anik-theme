@@ -1,32 +1,30 @@
 {
   "bar": {
-    "centerAnchor": "anik.clock",
-    "id": "anik.bar",
+    "background": "none",
+    "id": "anik.caelestia",
     "layout": {
       "center": [
         {
-          "id": "anik.resources"
-        },
+          "format": "dddd h:mm AP",
+          "formatAlt": "dddd d MMMM yyyy",
+          "id": "anik.clock",
+          "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "centerBegin": [
         {
           "id": "omarchy.media"
         },
         {
-          "id": "anik.cava"
-        },
-        {
-          "format": "HH:mm  •  ddd, dd/MM",
-          "formatAlt": "dddd d MMMM yyyy",
-          "id": "anik.clock",
-          "verticalFormat": "HH\n—\nmm"
-        },
+          "id": "anik.resources"
+        }
+      ],
+      "centerEnd": [
         {
           "id": "anik.indicators"
         },
         {
           "id": "anik.weather"
-        },
-        {
-          "id": "omarchy.system-update"
         },
         {
           "id": "anik.power",
@@ -49,9 +47,6 @@
           "id": "anik.agents"
         },
         {
-          "id": "omarchy.keyboard-layout"
-        },
-        {
           "id": "anik.audio"
         },
         {
@@ -68,18 +63,17 @@
         }
       ]
     },
-    "position": "top",
-    "transparent": false
+    "position": "top"
   },
   "cloneSourceRestores": [
-    "anik.idle",
     "anik.notifications",
-    "anik.osd"
+    "anik.osd",
+    "anik.dock"
   ],
   "disabledPlugins": [
-    "omarchy.idle",
     "omarchy.notifications",
-    "omarchy.osd"
+    "omarchy.osd",
+    "omarchy.dock"
   ],
   "idle": {
     "lock": 300,
@@ -87,13 +81,13 @@
   },
   "plugins": [
     {
-      "id": "anik.idle"
-    },
-    {
       "id": "anik.notifications"
     },
     {
       "id": "anik.osd"
+    },
+    {
+      "id": "anik.dock"
     },
     {
       "id": "omarchy.menu"
